@@ -15,8 +15,13 @@ export interface Product {
 }
 
 export const getProducts = async (): Promise<Product[]> => {
-  const response = await api.get('/products');
-  return response.data;
+  try {
+    const response = await api.get('/products');
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    return [];
+  }
 };
 
 export const getProductById = async (id: number): Promise<Product | null> => {

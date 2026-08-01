@@ -3,6 +3,8 @@ import { getProducts } from '@/services/productService';
 import ProductCard from '@/components/ui/ProductCard';
 import styles from './page.module.css';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ShopPage() {
   const products = await getProducts();
 
