@@ -8,6 +8,8 @@ export interface Product {
   stock: number;
   imageUrl: string;
   sku: string;
+  categoryId?: number;
+  Category?: { id: number; name: string; };
   createdAt?: string;
   updatedAt?: string;
 }
@@ -17,7 +19,35 @@ export const getProducts = async (): Promise<Product[]> => {
   return response.data;
 };
 
-export const getProductById = async (id: number): Promise<Product> => {
-  const response = await api.get(`/products/${id}`);
+export const getProductById = async (id: number): Promise<Product | null> => {
+  try {
+    const response = await api.get(`/products/${id}`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching product by ID:", error);
+    return null;
+  }
+};
+
+// --- Admin Methods ---
+
+export const createProduct = async (token: string, productData: any) => {
+  const response = await api.post('/products', productData, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  return response.data;
+};
+
+export const updateProduct = async (token: string, id: number, productData: any) => {
+  const response = await api.put(`/products/${id}`, productData, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  return response.data;
+};
+
+export const deleteProduct = async (token: string, id: number) => {
+  const response = await api.delete(`/products/${id}`, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
   return response.data;
 };
