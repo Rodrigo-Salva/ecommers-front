@@ -3,6 +3,7 @@ import { getProductById } from '@/services/productService';
 import { ShoppingCart, Star, Truck, ShieldCheck, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import AddToCartButton from './AddToCartButton';
+import ProductReviews from './ProductReviews';
 import styles from './page.module.css';
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -61,12 +62,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <span className={styles.discountBadge}>Ahorras 20%</span>
           </div>
 
+          <div style={{ margin: '1rem 0', padding: '0.75rem', backgroundColor: product.stock > 0 ? '#ecfdf5' : '#fef2f2', borderRadius: '0.5rem', display: 'inline-block' }}>
+            <strong style={{ color: product.stock > 0 ? '#059669' : '#dc2626' }}>
+              {product.stock > 0 ? `✓ Stock disponible: ${product.stock} unidades` : '✗ Producto agotado'}
+            </strong>
+          </div>
+
           <p className={styles.description}>
             {product.description || 'Este es un producto increíble con características de primera calidad, diseñado específicamente para brindar la mejor experiencia posible a nuestros clientes. Construido con materiales duraderos.'}
           </p>
 
           {/* Client component para manejar el estado del botón */}
-          <AddToCartButton productId={product.id} />
+          <AddToCartButton productId={product.id} stock={product.stock} />
 
           <div className={styles.benefitsList}>
             <div className={styles.benefit}>
@@ -86,6 +93,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
       </div>
+
+      {/* Reseñas Section */}
+      <ProductReviews productId={product.id} />
     </div>
   );
 }

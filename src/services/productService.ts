@@ -14,9 +14,23 @@ export interface Product {
   updatedAt?: string;
 }
 
-export const getProducts = async (): Promise<Product[]> => {
+export const getProducts = async (queryParams?: { search?: string; minPrice?: string; maxPrice?: string; sortBy?: string; categoryId?: string; }): Promise<Product[]> => {
   try {
-    const response = await api.get('/products');
+    let url = '/products';
+    if (queryParams) {
+      const params = new URLSearchParams();
+      if (queryParams.search) params.append('search', queryParams.search);
+      if (queryParams.minPrice) params.append('minPrice', queryParams.minPrice);
+      if (queryParams.maxPrice) params.append('maxPrice', queryParams.maxPrice);
+      if (queryParams.sortBy) params.append('sortBy', queryParams.sortBy);
+      if (queryParams.categoryId && queryParams.categoryId !== 'all') params.append('categoryId', queryParams.categoryId);
+      
+      const queryString = params.toString();
+      if (queryString) {
+        url += `?${queryString}`;
+      }
+    }
+    const response = await api.get(url);
     return response.data;
   } catch (error) {
     console.error("Error fetching products:", error);

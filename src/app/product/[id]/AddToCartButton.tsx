@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ShoppingCart, Plus, Minus } from 'lucide-react';
 import styles from './page.module.css';
 
-export default function AddToCartButton({ productId }: { productId: number }) {
+export default function AddToCartButton({ productId, stock }: { productId: number, stock: number }) {
   const { addToCart } = useCart();
   const { user } = useAuth();
   const router = useRouter();
@@ -28,18 +28,19 @@ export default function AddToCartButton({ productId }: { productId: number }) {
   return (
     <div className={styles.actionSection}>
       <div className={styles.quantitySelector}>
-        <button onClick={() => setQuantity(Math.max(1, quantity - 1))}><Minus size={16} /></button>
-        <span>{quantity}</span>
-        <button onClick={() => setQuantity(quantity + 1)}><Plus size={16} /></button>
+        <button onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={stock === 0}><Minus size={16} /></button>
+        <span>{stock === 0 ? 0 : quantity}</span>
+        <button onClick={() => setQuantity(Math.min(stock, quantity + 1))} disabled={stock === 0 || quantity >= stock}><Plus size={16} /></button>
       </div>
       
       <button 
         className={styles.addBtn}
         onClick={handleAdd}
-        disabled={adding}
+        disabled={adding || stock === 0}
+        style={{ opacity: stock === 0 ? 0.5 : 1, cursor: stock === 0 ? 'not-allowed' : 'pointer' }}
       >
         <ShoppingCart size={20} />
-        {adding ? 'Agregando...' : 'Agregar al Carrito'}
+        {stock === 0 ? 'Agotado' : (adding ? 'Agregando...' : 'Agregar al Carrito')}
       </button>
     </div>
   );
