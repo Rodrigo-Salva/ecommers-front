@@ -9,6 +9,7 @@ export interface CartItem {
     name: string;
     price: number;
     imageUrl: string;
+    categoryId?: number;
   };
 }
 
@@ -22,7 +23,7 @@ export const getMyCart = async (token: string): Promise<CartItem[]> => {
   const response = await api.get('/cart', {
     headers: { Authorization: `Bearer ${token}` }
   });
-  return response.data.items || [];
+  return response.data.CartItems || response.data.items || [];
 };
 
 export const addToCart = async (token: string, productId: number, quantity: number = 1) => {

@@ -1,6 +1,7 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useAuth } from './AuthContext';
+import { useNotification } from './NotificationContext';
 import { CartItem, getMyCart, addToCart as apiAddToCart, removeCartItem as apiRemoveCartItem } from '@/services/cartService';
 
 interface CartContextType {
@@ -16,6 +17,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const { token } = useAuth();
+  const { showNotification } = useNotification();
   const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
@@ -30,18 +32,30 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const addToCart = async (productId: number, quantity = 1) => {
     if (!token) {
+      showNotification('Inicia sesión para añadir al carrito', 'warning');
       return;
     }
-    await apiAddToCart(token, productId, quantity);
-    const updatedItems = await getMyCart(token);
-    setItems(updatedItems);
+    try {
+      await apiAddToCart(token, productId, quantity);
+      const updatedItems = await getMyCart(token);
+      setItems(updatedItems);
+      showNotification('Producto añadido al carrito', 'success');
+    } catch (error: any) {
+      const errorMsg = error.response?.data?.message || 'Error al añadir producto al carrito';
+      showNotification(errorMsg, 'error');
+    }
   };
 
   const removeFromCart = async (itemId: number) => {
     if (!token) return;
-    await apiRemoveCartItem(token, itemId);
-    const updatedItems = await getMyCart(token);
-    setItems(updatedItems);
+    try {
+      await apiRemoveCartItem(token, itemId);
+      const updatedItems = await getMyCart(token);
+      setItems(updatedItems);
+      showNotification('Producto eliminado del carrito', 'info');
+    } catch (err: any) {
+      showNotification('Error al eliminar producto del carrito', 'error');
+    }
   };
 
   const clearCart = () => setItems([]);

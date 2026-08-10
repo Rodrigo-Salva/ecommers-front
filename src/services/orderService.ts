@@ -16,11 +16,17 @@ export interface Order {
   items: OrderItem[];
 }
 
-export const checkout = async (token: string, shippingAddress: string): Promise<Order> => {
-  const response = await api.post('/order/checkout', { shippingAddress }, {
-    headers: { Authorization: `Bearer ${token}` }
-  });
-  return response.data.order;
+export const checkout = async (token: string, addressId: number, paymentMethod: string, couponCode?: string) => {
+  const response = await api.post(
+    '/orders/checkout',
+    { addressId, paymentMethod, couponCode },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+  return response.data;
 };
 
 export const getMyOrders = async (token: string): Promise<Order[]> => {
@@ -37,4 +43,11 @@ export const getAllOrdersAdmin = async (token: string): Promise<Order[]> => {
     headers: { Authorization: `Bearer ${token}` }
   });
   return response.data;
+};
+
+export const updateOrderStatusAdmin = async (token: string, id: number, status: string): Promise<Order> => {
+  const response = await api.put(`/admin/orders/${id}/status`, { status }, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  return response.data.order;
 };
