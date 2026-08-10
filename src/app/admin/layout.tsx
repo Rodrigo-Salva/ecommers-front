@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
-import { LayoutDashboard, Package, Tags, ShoppingBag, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, Tags, ShoppingBag, LogOut, Ticket } from 'lucide-react';
 import styles from './admin.module.css';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -47,6 +47,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
           <Link href="/admin/orders" className={`${styles.navItem} ${pathname.includes('/admin/orders') ? styles.active : ''}`}>
             <ShoppingBag size={20} /> Órdenes
+          </Link>
+          <Link href="/admin/coupons" className={`${styles.navItem} ${pathname.includes('/admin/coupons') ? styles.active : ''}`}>
+            <Ticket size={20} /> Cupones
           </Link>
         </nav>
 
