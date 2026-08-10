@@ -1,0 +1,131 @@
+.toast {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 12px;
+  min-width: 300px;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out forwards;
+  border-left: 4px solid transparent;
+}
+
+.toast.closing {
+  animation: slideOut 0.3s ease-in forwards;
+}
+
+.success {
+  border-left-color: #10b981;
+}
+.success .icon {
+  color: #10b981;
+}
+.success .progressBar {
+  background-color: #10b981;
+}
+
+.error {
+  border-left-color: #ef4444;
+}
+.error .icon {
+  color: #ef4444;
+}
+.error .progressBar {
+  background-color: #ef4444;
+}
+
+.warning {
+  border-left-color: #f59e0b;
+}
+.warning .icon {
+  color: #f59e0b;
+}
+.warning .progressBar {
+  background-color: #f59e0b;
+}
+
+.info {
+  border-left-color: #3b82f6;
+}
+.info .icon {
+  color: #3b82f6;
+}
+.info .progressBar {
+  background-color: #3b82f6;
+}
+
+.iconContainer {
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.message {
+  flex-grow: 1;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  animation: progress 4s linear forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
