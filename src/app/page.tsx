@@ -83,7 +83,7 @@ export default async function Home() {
           <h2>Ofertas Relámpago</h2>
           <div className={styles.productGrid}>
             {products.slice(0, 4).map((product: any) => (
-              <ProductCard key={product.id} product={product} discount="-20%" />
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>

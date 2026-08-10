@@ -43,7 +43,7 @@ export default function Navbar() {
           
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Link href="/profile" style={{ fontSize: '0.875rem', fontWeight: 'bold', textDecoration: 'none', color: 'inherit' }}>
+              <Link href="/profile/orders" style={{ fontSize: '0.875rem', fontWeight: 'bold', textDecoration: 'none', color: 'inherit' }} title="Mis Órdenes">
                 {user.name}
               </Link>
               <button className={styles.iconButton} onClick={logout} title="Cerrar sesión">
@@ -56,9 +56,9 @@ export default function Navbar() {
             </Link>
           )}
 
-          <button className={styles.iconButton}>
+          <Link href="/profile/wishlist" className={styles.iconButton} title="Lista de Deseos">
             <Heart size={20} />
-          </button>
+          </Link>
           
           <Link href="/cart" className={styles.iconButton}>
             <ShoppingCart size={20} />
