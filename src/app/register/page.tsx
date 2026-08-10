@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { register } from '@/services/authService';
 import { useAuth } from '@/context/AuthContext';
+import { useNotification } from '@/context/NotificationContext';
 import styles from '../login/page.module.css';
 
 export default function RegisterPage() {
@@ -14,6 +15,7 @@ export default function RegisterPage() {
   
   const router = useRouter();
   const { loginState } = useAuth();
+  const { showNotification } = useNotification();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,6 +26,7 @@ export default function RegisterPage() {
       const data = await register(name, email, password);
       // Tras registrar, iniciamos sesión automáticamente
       loginState(data.user, data.token);
+      showNotification('Cuenta creada con éxito', 'success');
       
       if (data.user.role === 'admin') {
         router.push('/admin');
@@ -31,7 +34,9 @@ export default function RegisterPage() {
         router.push('/');
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Error al crear la cuenta');
+      const errorMsg = err.response?.data?.message || 'Error al crear la cuenta';
+      setError(errorMsg);
+      showNotification(errorMsg, 'error');
     } finally {
       setLoading(false);
     }

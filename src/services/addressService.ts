@@ -2,13 +2,13 @@ import api from './api';
 
 export interface Address {
   id: number;
-  userId: number;
-  addressLine1: string;
-  addressLine2?: string;
+  userId?: number;
+  label: string;
+  street: string;
   city: string;
-  state: string;
-  postalCode: string;
-  country: string;
+  district?: string;
+  zipCode?: string;
+  isDefault?: boolean;
 }
 
 export const getMyAddresses = async (token: string): Promise<Address[]> => {

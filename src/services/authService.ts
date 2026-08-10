@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   role: string;
+  avatarUrl?: string;
 }
 
 export interface AuthResponse {
@@ -28,6 +29,13 @@ export const getProfile = async (token: string): Promise<User> => {
     headers: {
       Authorization: `Bearer ${token}`
     }
+  });
+  return response.data.user;
+};
+
+export const updateProfile = async (token: string, data: { name: string, avatarUrl: string }): Promise<User> => {
+  const response = await api.put('/auth/profile', data, {
+    headers: { Authorization: `Bearer ${token}` }
   });
   return response.data.user;
 };

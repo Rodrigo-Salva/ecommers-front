@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { login } from '@/services/authService';
 import { useAuth } from '@/context/AuthContext';
+import { useNotification } from '@/context/NotificationContext';
 import styles from './page.module.css';
 
 export default function LoginPage() {
@@ -13,6 +14,7 @@ export default function LoginPage() {
   
   const router = useRouter();
   const { loginState } = useAuth();
+  const { showNotification } = useNotification();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,6 +24,7 @@ export default function LoginPage() {
     try {
       const data = await login(email, password);
       loginState(data.user, data.token);
+      showNotification('Inicio de sesión exitoso', 'success');
       
       // Redirigir al inicio o al panel de admin según el rol
       if (data.user.role === 'admin') {
@@ -30,7 +33,9 @@ export default function LoginPage() {
         router.push('/');
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Error al iniciar sesión');
+      const errorMsg = err.response?.data?.message || 'Error al iniciar sesión';
+      setError(errorMsg);
+      showNotification(errorMsg, 'error');
     } finally {
       setLoading(false);
     }
